@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SahihFinder API - Developers & Hackathons</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --box-bg: #f1f5f9;
+            --border-color: #e2e8f0;
+            --primary-color: #054432;
+            --accent-color: #c28100;
+        }
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --box-bg: #0f172a;
+            --border-color: #334155;
+            --primary-color: #022c22;
+            --accent-color: #f6ad55;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 40px 20px;
+            position: relative;
+        }
+        header h1 { margin: 0; font-size: 2.2rem; }
+        header p { margin: 8px 0 0 0; color: #f6ad55; }
+        nav {
+            background-color: var(--primary-color);
+            padding: 12px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        nav a { color: #ffffff; text-decoration: none; font-weight: 500; }
+        main {
+            max-width: 720px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: left;
+        }
+        .dev-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+        .dev-card h2 { color: var(--accent-color); margin-top: 0; }
+        .key-box {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--box-bg);
+            color: var(--text-color);
+            font-family: monospace;
+            font-size: 1rem;
+        }
+        button {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        pre {
+            background-color: var(--box-bg);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+        footer {
+            padding: 25px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SahihFinder API v1</h1>
+        <p>Public Endpoints for Hackathon Builders & Developers</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+
+    <main>
+        <div class="dev-card">
+            <h2>1. Generate Hackathon API Key</h2>
+            <p>Click below to generate a free developer key for SahihFinder Labs hackathons:</p>
+            <div class="key-box">
+                <input type="text" id="api-key-output" readonly placeholder="Click Generate to create your key..." />
+                <button onclick="generateKey()">Generate Key</button>
+            </div>
+        </div>
+
+        <div class="dev-card">
+            <h2>2. Endpoint Documentation</h2>
+            <p><strong>Base URL:</strong> <code>https://sahihfinder.com</code></p>
+            <p>Pass your key using the <code>x-api-key</code> header:</p>
+            <pre id="code-sample">fetch('https://sahihfinder.com', {
+  headers: {
+    'x-api-key': 'YOUR_API_KEY'
+  }
+})
+.then(res => res.json())
+.then(data => console.log(data));</pre>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SahihFinder Labs - Shahadah Studios Elite</p>
+    </footer>
+
+    <script>
+        function generateKey() {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let randomPart = '';
+            for (let i = 0; i < 24; i++) {
+                randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            const fullKey = 'sf_hack_' + randomPart;
+            document.getElementById('api-key-output').value = fullKey;
+            document.getElementById('code-sample').textContent =
+`fetch('https://sahihfinder.com', {
+  headers: {
+    'x-api-key': '${fullKey}'
+  }
+})
+.then(res => res.json())
+.then(data => console.log(data));`;
+        }
+    </script>
+</body>
+</html>
