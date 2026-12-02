@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SahihFinder API - Live Playground</title>
+    <link rel="stylesheet" href="playground.css">
+</head>
+<body>
+
+    <header>
+        <div class="controls">
+            <button class="icon-button" onclick="toggleTheme()" id="theme-btn" title="Toggle Theme">
+                <svg id="theme-icon" viewBox="0 0 24 24">
+                    <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+                </svg>
+            </button>
+        </div>
+        <h1>API Live Playground</h1>
+        <p>Test your SahihFinder Hackathon Key in Real Time</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="developers.html">Get API Key</a>
+    </nav>
+
+    <main>
+        <div class="play-card">
+            <h2>1. Enter Credentials & Query</h2>
+            <div class="form-group">
+                <label for="api-key-input">x-api-key Header</label>
+                <input type="text" id="api-key-input" placeholder="Paste your sf_hack_... key here" />
+            </div>
+
+            <div class="form-group">
+                <label for="search-query">Search Query (?q=)</label>
+                <div class="input-row">
+                    <input type="text" id="search-query" value="intentions" placeholder="Example: pillars, manners, anger..." onkeypress="if(event.key==='Enter') testApi()" />
+                    <button class="run-btn" onclick="testApi()">Send Request</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="play-card">
+            <h2>2. Live Server Response (<span id="status-badge">Waiting</span>)</h2>
+            <pre id="json-output">// Click "Send Request" to inspect the raw JSON output from /api/v1/search</pre>
+            <div id="rendered-results" class="rendered-list"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SahihFinder - Shahadah Studios Elite</p>
+    </footer>
+
+    <script src="playground.js"></script>
+</body>
+</html>
