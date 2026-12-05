@@ -71,11 +71,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 			Snippet: "Actions are judged by motives (niyyah), so each man will have what he intended.",
 			URL:     "https://sunnah.com/bukhari:1907",
 		},
-		{
-			Title:   "Sahih al-Bukhari 8 - The Five Pillars of Islam",
-			Snippet: "Islam is based on five principles: To testify that none has the right to be worshipped but Allah and Muhammad is Allah's Messenger, to offer the compulsory prayers, to pay Zakat, to perform Hajj, and to observe fast during Ramadan.",
-			URL:     "https://sunnah.com/bukhari:8",
-		},
+	
 		{
 			Title:   "Sahih al-Bukhari 10 - Safety from Tongue and Hands",
 			Snippet: "A Muslim is the one who avoids harming Muslims with his tongue and hands.",
@@ -186,6 +182,11 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 			Snippet: "We used to be happy on Fridays, for there was an old lady who used to pull out the roots of Silq and put it in a cooking pot with some barley. When we had finished the prayer, we would visit her and she would present that dish before us. So we used to be happy on Fridays because of that, and we never used to take our meals or have a mid-day nap except after the Friday prayer. By Allah, that meal contained no fat.",
 			URL:     "https://sunnah.com/bukhari:5403",
 		},
+		{
+Title: "Sahih al-Bukhari - Islam is built upon 5 pillars"
+Snippet: "Islam is built upon five pillars: bearing witness that there is no god worthy of worship except Allah and that Muhammad is the Messenger of Allah, establishing Salah (prayer), giving Zakah (charity), performing Hajj (pilgrimage), and fasting during Ramadan."			
+URL: "https://sunnah.com/bukhari:8"
+		}
 	}
 
 	matches := []HadithMatch{}
