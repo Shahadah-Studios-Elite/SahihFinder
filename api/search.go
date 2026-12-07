@@ -183,9 +183,9 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 			URL:     "https://sunnah.com/bukhari:5403",
 		},
 		{
-Title: "Sahih al-Bukhari - Islam is built upon 5 pillars"
-Snippet: "Islam is built upon five pillars: bearing witness that there is no god worthy of worship except Allah and that Muhammad is the Messenger of Allah, establishing Salah (prayer), giving Zakah (charity), performing Hajj (pilgrimage), and fasting during Ramadan."			
-URL: "https://sunnah.com/bukhari:8"
+            Title: "Sahih al-Bukhari - Islam is built upon 5 pillars"
+            Snippet: "Islam is built upon five pillars: bearing witness that there is no god worthy of worship except Allah and that Muhammad is the Messenger of Allah, establishing Salah (prayer), giving Zakah (charity), performing Hajj (pilgrimage), and fasting during Ramadan."			
+            URL: "https://sunnah.com/bukhari:8"
 		}
 	}
 
