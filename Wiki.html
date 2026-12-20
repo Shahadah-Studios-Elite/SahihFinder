@@ -213,6 +213,131 @@
     </style>
 </head>
 <body>
+<style>
+    body {
+        padding-left: 96px !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+    .page-wrapper {
+        margin-left: 0 !important;
+    }
+    .sf-sidebar {
+        overflow-y: auto;
+        justify-content: flex-start !important;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .sf-sidebar::-webkit-scrollbar {
+        display: none;
+    }
+    .sf-nav-item,
+    .sf-auth-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        padding: 10px 4px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #e2e8f0;
+        background: transparent;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+        flex-shrink: 0;
+    }
+    .sf-nav-item:hover,
+    .sf-auth-btn:hover {
+        background-color: rgba(255, 255, 255, 0.12) !important;
+        color: #f6ad55 !important;
+        border-color: rgba(246, 173, 85, 0.35);
+        box-shadow: 0 0 12px rgba(246, 173, 85, 0.2);
+    }
+    .sf-nav-item:active,
+    .sf-auth-btn:active {
+        transform: scale(0.96);
+    }
+    .sf-auth-wrapper {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+        body {
+            padding-left: 0 !important;
+            padding-bottom: 70px !important;
+        }
+        .sf-sidebar {
+            top: auto !important;
+            bottom: 0 !important;
+            width: 100% !important;
+            height: 70px !important;
+            flex-direction: row !important;
+            justify-content: flex-start !important;
+            padding: 6px 8px !important;
+            border-right: none !important;
+            border-top: 1px solid #334155 !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+        }
+        .sf-nav-item,
+        .sf-auth-btn {
+            width: auto !important;
+            min-width: 60px !important;
+            padding: 6px 4px !important;
+        }
+        .sf-auth-wrapper {
+            margin-top: 0;
+            padding-top: 0;
+            padding-left: 8px;
+            border-top: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+        }
+    }
+</style>
+
+<nav class="sf-sidebar" style="width: 96px; background-color: #032f22; border-right: 1px solid #334155; display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 8px; position: fixed; top: 0; bottom: 0; left: 0; z-index: 9999; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif;">
+   
+    <a href="/searcher" class="sf-nav-item">
+        <span style="font-size: 1.35rem; line-height: 1; margin-bottom: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-check preview-icon"><path d="M12 5v16"/><path d="m16 12 2 2 4-4"/><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344"/></svg></span>
+        <span style="font-size: 0.72rem; font-weight: 600;">Searcher</span>
+    </a>
+    <a href="/jumper" class="sf-nav-item">
+        <span style="font-size: 1.35rem; line-height: 1; margin-bottom: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevrons-up preview-icon"><path d="m15 10-3-3-3 3"/><path d="m15 16-3-3-3 3"/><circle cx="12" cy="12" r="10"/></svg></span>
+        <span style="font-size: 0.72rem; font-weight: 600;">Hadith<br>Jumper</span>
+    </a>
+    <a href="/checker" class="sf-nav-item">
+        <span style="font-size: 1.35rem; line-height: 1; margin-bottom: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check preview-icon"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span style="font-size: 0.72rem; font-weight: 600;">Checker</span>
+    </a>
+    <a href="https://sahihagent.sahihfinder.com" class="sf-nav-item">
+        <span style="font-size: 1.35rem; line-height: 1; margin-bottom: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bot preview-icon"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span>
+        <span style="font-size: 0.72rem; font-weight: 600;">SahihAgent</span>
+    </a>
+    <a href="/tasbih" class="sf-nav-item">
+        <span style="font-size: 1.35rem; line-height: 1; margin-bottom: 5px;"><svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><circle cx="17.5" cy="14.5" r="2"/><circle cx="6.5" cy="8.5" r="2"/><circle cx="6.5" cy="14.5" r="2"/><path d="M12 16v3M10 22l2-3 2 3"/>
+</svg></span>
+        <span style="font-size: 0.72rem; font-weight: 600;">Tasbih</span>
+    </a>
+    <a href="/developers" class="sf-nav-item">
+        <span style="font-size: 1.35rem; line-height: 1; margin-bottom: 5px;"><svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m4 17 6-6-6-6M12 19h8"/>
+</svg></span>
+        <span style="font-size: 0.72rem; font-weight: 600;">Devs</span>
+    </a>
+    <div id="clerk-auth-box" class="sf-auth-wrapper"></div>
+</nav>
+
+<script src="auth.js"></script>
 
     <header>
         <div class="controls">
