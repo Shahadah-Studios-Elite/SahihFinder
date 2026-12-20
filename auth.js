@@ -1,0 +1,54 @@
+const CLERK_FRONTEND_API = 'https://clerk.sahihfinder.com';
+const CLERK_PUBLISHABLE_KEY = 'pk_live_Y2xlcmsuc2FoaWhmaW5kZXIuY29tJA';
+
+function loadScriptTag(attrs) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        Object.entries(attrs).forEach(([key, val]) => {
+            script.setAttribute(key, val);
+        });
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+}
+
+window.addEventListener('load', async () => {
+    const authContainer = document.getElementById('clerk-auth-box');
+    if (!authContainer) return;
+
+    try {
+        await Promise.all([
+            loadScriptTag({
+                crossorigin: 'anonymous',
+                src: CLERK_FRONTEND_API + '/npm/@clerk/ui@1/dist/ui.browser.js',
+                type: 'text/javascript'
+            }),
+            loadScriptTag({
+                crossorigin: 'anonymous',
+                'data-clerk-publishable-key': CLERK_PUBLISHABLE_KEY,
+                src: CLERK_FRONTEND_API + '/npm/@clerk/clerk-js@6/dist/clerk.browser.js',
+                type: 'text/javascript'
+            })
+        ]);
+
+        await window.Clerk.load({
+            ui: { ClerkUI: window.__internal_ClerkUICtor }
+        });
+
+        if (window.Clerk.user) {
+            authContainer.innerHTML = '<div id="clerk-user-button"></div>';
+            window.Clerk.mountUserButton(document.getElementById('clerk-user-button'), {
+                afterSignOutUrl: window.location.href
+            });
+        } else {
+            const signInBtn = document.createElement('button');
+            signInBtn.className = 'sf-auth-btn';
+            signInBtn.innerHTML = '<span style="font-size:1.3rem; line-height:1; margin-bottom:4px;">👤</span><span style="font-size:0.7rem; font-weight:600;">Sign In</span>';
+            signInBtn.onclick = () => window.Clerk.openSignIn();
+            authContainer.appendChild(signInBtn);
+        }
+    } catch (err) {
+        console.error('Clerk initialization failed:', err);
+    }
+});
