@@ -2,6 +2,7 @@ let count = 0;
 let target = 33;
 let rounds = 0;
 let currentPhrase = 'SubhanAllah';
+let syncTimer = null;
 
 function toggleTheme() {
     const body = document.body;
@@ -16,18 +17,49 @@ function toggleTheme() {
 }
 
 function saveState() {
-    localStorage.setItem('sahihfinder_tasbih', JSON.stringify({
-        count,
-        target,
-        rounds,
-        currentPhrase
-    }));
+    const stateObj = { count, target, rounds, currentPhrase };
+    localStorage.setItem('sahihfinder_tasbih', JSON.stringify(stateObj));
+
+    if (window.Clerk && window.Clerk.user) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(async () => {
+            try {
+                await window.Clerk.user.update({
+                    unsafeMetadata: {
+                        ...(window.Clerk.user.unsafeMetadata || {}),
+                        tasbih: stateObj
+                    }
+                });
+            } catch (e) {}
+        }, 1200);
+    }
+}
+
+function applyStateData(data) {
+    if (!data) return;
+    if (typeof data.count === 'number') count = data.count;
+    if (typeof data.target === 'number') target = data.target;
+    if (typeof data.rounds === 'number') rounds = data.rounds;
+    if (typeof data.currentPhrase === 'string') currentPhrase = data.currentPhrase;
+
+    document.querySelectorAll('.phrase-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent === currentPhrase);
+    });
+    document.querySelectorAll('.target-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.textContent) === target);
+    });
+
+    document.getElementById('count-value').textContent = count;
+    document.getElementById('phrase-title').textContent = currentPhrase;
+    const syncLabel = (window.Clerk && window.Clerk.user) ? ' | Cloud Synced' : '';
+    document.getElementById('target-text').textContent = 'Target: ' + target + ' | Completed Rounds: ' + rounds + syncLabel;
 }
 
 function updateDisplay() {
     document.getElementById('count-value').textContent = count;
     document.getElementById('phrase-title').textContent = currentPhrase;
-    document.getElementById('target-text').textContent = 'Target: ' + target + ' | Completed Rounds: ' + rounds;
+    const syncLabel = (window.Clerk && window.Clerk.user) ? ' | Cloud Synced' : '';
+    document.getElementById('target-text').textContent = 'Target: ' + target + ' | Completed Rounds: ' + rounds + syncLabel;
     saveState();
 }
 
@@ -75,21 +107,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem('sahihfinder_tasbih');
     if (saved) {
         try {
-            const data = JSON.parse(saved);
-            if (typeof data.count === 'number') count = data.count;
-            if (typeof data.target === 'number') target = data.target;
-            if (typeof data.rounds === 'number') rounds = data.rounds;
-            if (typeof data.currentPhrase === 'string') currentPhrase = data.currentPhrase;
-
-            document.querySelectorAll('.phrase-btn').forEach(b => {
-                b.classList.toggle('active', b.textContent === currentPhrase);
-            });
-            document.querySelectorAll('.target-btn').forEach(b => {
-                b.classList.toggle('active', Number(b.textContent) === target);
-            });
+            applyStateData(JSON.parse(saved));
         } catch (e) {}
+    } else {
+        updateDisplay();
     }
-    updateDisplay();
+
+    const clerkCheck = setInterval(() => {
+        if (window.Clerk && window.Clerk.loaded) {
+            clearInterval(clerkCheck);
+            if (window.Clerk.user && window.Clerk.user.unsafeMetadata && window.Clerk.user.unsafeMetadata.tasbih) {
+                applyStateData(window.Clerk.user.unsafeMetadata.tasbih);
+                localStorage.setItem('sahihfinder_tasbih', JSON.stringify(window.Clerk.user.unsafeMetadata.tasbih));
+            } else {
+                updateDisplay();
+            }
+            window.Clerk.addListener(({ user }) => {
+                if (user && user.unsafeMetadata && user.unsafeMetadata.tasbih) {
+                    applyStateData(user.unsafeMetadata.tasbih);
+                }
+            });
+        }
+    }, 250);
 });
 
 document.addEventListener('keydown', (e) => {
